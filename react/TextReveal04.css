@@ -1,0 +1,68 @@
+/**
+ * AnimateBox.dev — Text Reveal 04
+ * https://animatebox.dev
+ *
+ * Cascade-down character reveal. Theme via --ab-tr04-* variables.
+ */
+
+.ab-text-reveal-04 {
+  --ab-tr04-bg: transparent;
+  --ab-tr04-color: #f3f1ec;
+  --ab-tr04-muted: #a1a1a1;
+  --ab-tr04-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-tr04-size: clamp(2.4rem, 6.5vw, 5.25rem);
+  --ab-tr04-leading: 1.1;
+  --ab-tr04-tracking: -0.02em;
+  --ab-tr04-weight: 500;
+  --ab-tr04-max-w: 18ch;
+
+  position: relative;
+  display: block;
+  max-width: var(--ab-tr04-max-w);
+  margin: 0;
+  padding: 0;
+  color: var(--ab-tr04-color);
+  background: var(--ab-tr04-bg);
+  font-family: var(--ab-tr04-font);
+  font-size: var(--ab-tr04-size);
+  font-weight: var(--ab-tr04-weight);
+  line-height: var(--ab-tr04-leading);
+  letter-spacing: var(--ab-tr04-tracking);
+  text-wrap: balance;
+  perspective: 900px;
+}
+
+.ab-text-reveal-04__words {
+  display: block;
+}
+
+.ab-text-reveal-04__word {
+  display: inline;
+  white-space: nowrap;
+}
+
+.ab-text-reveal-04__char {
+  display: inline-block;
+  will-change: transform, opacity, filter, color;
+  backface-visibility: hidden;
+}
+
+.ab-text-reveal-04__space {
+  display: inline-block;
+}
+
+.ab-text-reveal-04[data-reduced="true"] .ab-text-reveal-04__char {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  color: var(--ab-tr04-color) !important;
+}
+
+.ab-text-reveal-04--wide {
+  --ab-tr04-max-w: 22ch;
+}
+
+.ab-text-reveal-04--center {
+  text-align: center;
+  margin-inline: auto;
+}
